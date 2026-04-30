@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Match Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Google Drive Face Search</p>
+          <h1>Find only the photos that contain the same person</h1>
+          <p class="hero-text">
+            Upload one reference photo, connect a public Google Drive folder,
+            and the app will scan every image to find where that person appears,
+            even inside group photos.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-glow"></div>
+          <div class="panel-copy">
+            <p>What this app does</p>
+            <ul>
+              <li>Checks one face against many photos</li>
+              <li>Looks through group photos too</li>
+              <li>Shows only the matching images</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card controls-card">
+          <h2>Search Setup</h2>
+
+          <label class="field">
+            <span>Reference photo</span>
+            <input id="referenceInput" type="file" accept="image/*" />
+          </label>
+
+          <div class="preview-row">
+            <div class="preview-box">
+              <img
+                id="referencePreview"
+                alt="Reference preview"
+                class="hidden"
+              />
+              <p id="referenceEmptyState">No reference photo selected yet.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Google Drive folder link</span>
+            <input
+              id="folderLinkInput"
+              type="text"
+              placeholder="https://drive.google.com/drive/folders/..."
+            />
+          </label>
+
+          <label class="field">
+            <span>Google Drive API key</span>
+            <input
+              id="apiKeyInput"
+              type="password"
+              placeholder="Required for public Google Drive folders"
+            />
+          </label>
+
+          <details class="help-box">
+            <summary>Need help with Google Drive?</summary>
+            <p>
+              Make the folder public, enable the Google Drive API in Google
+              Cloud, then create an API key and paste it here.
+            </p>
+          </details>
+
+          <label class="field">
+            <span>Optional: local photos instead of Google Drive</span>
+            <input id="localFilesInput" type="file" accept="image/*" multiple />
+          </label>
+
+          <label class="field">
+            <span>Match sensitivity: <strong id="thresholdValue">0.45</strong></span>
+            <input
+              id="thresholdInput"
+              type="range"
+              min="0.25"
+              max="0.7"
+              step="0.01"
+              value="0.45"
+            />
+          </label>
+
+          <button id="analyzeButton" class="primary-button">
+            Find Matching Photos
+          </button>
+        </section>
+
+        <section class="card status-card">
+          <h2>Live Status</h2>
+          <div id="statusLog" class="status-log">
+            <p>Waiting for your first search.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <span>Checked</span>
+              <strong id="checkedCount">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>Matches</span>
+              <strong id="matchCount">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>Skipped</span>
+              <strong id="skippedCount">0</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="card results-card">
+        <div class="section-head">
+          <h2>Matching Photos</h2>
+          <p>Only images containing the same person will appear here.</p>
+        </div>
+        <div id="resultsGrid" class="results-grid">
+          <div class="empty-results">
+            Run a search to see matched photos here.
+          </div>
+        </div>
+      </section>
+
+      <section class="card notes-card">
+        <h2>Important Notes</h2>
+        <ul class="notes-list">
+          <li>This works best when the reference face is clear and front-facing.</li>
+          <li>Google Drive scanning works with public folders and a valid API key.</li>
+          <li>Face recognition is approximate, so adjust sensitivity if needed.</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
